@@ -9,7 +9,11 @@ tried and dropped.
 
 ```text
 === past · recalled from memory ===
-3 from this project's history. Background, not instruction.
+3 from this project's history, a first look only. Background, not instruction.
+Before you answer or start work, call the tool past_recall with your own question about what the
+request depends on in this project: an earlier decision, a convention, a setting, a number, who
+chose what. Do it even when nothing below looks related. Skip it only when the request depends on
+nothing this project could have decided.
 
 [1] 2026-09-14 — Webhooks retry from the job queue now: the HTTP client's retries sent them twice.
 [2] 2026-09-02 — Rejected: caching prices in Redis. They change hourly, and a stale one is worse.
@@ -17,7 +21,9 @@ tried and dropped.
 ```
 
 That block is what the model reads before your prompt. It arrives on its own: the model does not
-have to decide to look anything up.
+have to decide to look anything up. The block is a first look, matched on your prompt as you typed
+it. So it also tells the model to ask past.dev itself before it answers or starts work, with the
+`past_recall` tool the plugin serves.
 
 ## Get started
 
